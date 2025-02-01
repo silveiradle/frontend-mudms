@@ -26,10 +26,10 @@ const RegisterForm = () => {
     ], []);
 
     return (
-        <form onSubmit={handleSubmit} className="w-full hover:scale-105 transition-transform md:w-2/3 lg:w-1/2 xl:w-2/5 h-full flex flex-col justify-evenly md:gap-4 bg-secondary rounded-lg border-border border-[1px] p-8 shadow-2xl z-10">
+        <form onSubmit={handleSubmit} className="w-full hover:scale-105 transition-transform md:w-2/3 lg:w-1/2 xl:w-2/5 flex flex-col justify-evenly gap-4 bg-secondary rounded-lg border-border border-[1px] p-4 lg:p-8 shadow-2xl z-10">
             <span className="flex flex-col gap-4">
                 <p className="text-3xl text-white font-bold tracking-wider">Registro</p>
-                <p className="text-gray-500">Preencha o formulário abaixo para cadastrar sua conta.</p>
+                <p className="text-gray-500 hidden lg:flex">Preencha o formulário abaixo para cadastrar sua conta.</p>
             </span>
 
             <hr className="text-border" />
@@ -43,7 +43,7 @@ const RegisterForm = () => {
                         placeholder={placeholder}
                         value={formData[name as keyof typeof formData]}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-2 bg-primary border-[1px] placeholder:text-gray-500 border-border rounded-lg focus:border-accent"
+                        className="w-full px-4 py-2 bg-primary border-[1px] placeholder:text-gray-800 border-border rounded-lg focus:border-accent"
                     />
                 </div>
             ))}
@@ -52,7 +52,7 @@ const RegisterForm = () => {
 
             <button
                 type="submit"
-                className="px-6 py-1 rounded-md bg-accent hover:animate-pulse transition-colors">
+                className="px-6 py-1 rounded-md bg-accent hover:animate-pulse transition-colors cursor-pointer">
                 Cadastrar conta
             </button>
         </form>
