@@ -16,7 +16,6 @@ const RankingSection = () => {
                     ranking && ranking.map((rank, index) => <RankingCard key={index} charRank={index + 1} name={rank.name} charClass={rank.charClass} label={rank.label} value={rank.value} />)
                 }
 
-
             </div>
             <div className="hidden md:flex md:col-span-1 lg:col-span-2 h-full"></div>
         </section>
@@ -38,7 +37,7 @@ const RankingCard: React.FC<RankingCardProps> = React.memo(({ charRank, name, ch
     const formattedRank = useMemo(() => `#${charRank}`, [charRank]);
 
     return (
-        <div className="h-[180px] w-[320px] bg-primary hover:scale-105 transition-transform  p-4 rounded-lg border-[1px] border-border flex flex-row items-center">
+        <div className="h-[150px] w-[300px] bg-primary hover:scale-105 transition-transform p-4 rounded-lg border-[1px] border-border flex flex-row items-center">
 
             <div className="h-full w-full flex flex-col">
 
