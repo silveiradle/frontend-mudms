@@ -52,7 +52,7 @@ const RegisterForm = () => {
 
             <button
                 type="submit"
-                className="px-6 py-1 rounded-md bg-accent hover:animate-pulse transition-colors">
+                className="px-6 py-1 rounded-md bg-accent hover:animate-pulse transition-colors cursor-pointer">
                 Cadastrar conta
             </button>
         </form>
