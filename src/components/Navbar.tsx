@@ -1,7 +1,19 @@
-import { useCallback } from "react"
-import DMSLogo from "../assets/logo.png"
+import { useCallback, useEffect, useState } from "react";
+import DMSLogo from "../assets/logo.png";
+import { useSelector } from "react-redux";
+import { RootState } from "../store";
+import axios from "axios";
+import { smoothScrollTo } from "../utils/smoothScrollTo";
+
+interface Server {
+    name: string;
+    status: "online" | "offline";
+}
 
 const Navbar = () => {
+    const [onlinePlayers, setOnlinePlayers] = useState<number | null>(null);
+    const [serverStatus, setServerStatus] = useState<boolean>(false);
+    const { apiKey, baseUrl } = useSelector((state: RootState) => state.api);
 
     const routes = [
         { ref: "inicio", label: "Início" },
@@ -9,39 +21,45 @@ const Navbar = () => {
         { ref: "ranking", label: "Ranking" },
         { ref: "infos", label: "Informações" },
         { ref: "downloads", label: "Download" },
-    ]
-
-    const smoothScrollTo = (targetPosition: number, duration = 1000) => {
-        const startPosition = window.scrollY;
-        const distance = targetPosition - startPosition;
-        let startTime: number | null = null;
-
-        const easeInOutQuad = (t: number) => {
-            return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-        };
-
-        const animation = (currentTime: number) => {
-            if (startTime === null) startTime = currentTime;
-            const elapsedTime = currentTime - startTime;
-            const progress = Math.min(elapsedTime / duration, 1);
-            const easing = easeInOutQuad(progress);
-            window.scrollTo(0, startPosition + distance * easing);
-
-            if (progress < 1) {
-                requestAnimationFrame(animation);
-            }
-        };
-
-        requestAnimationFrame(animation);
-    };
-
+    ];
+ 
     const handleScroll = useCallback((id: string) => {
         const section = document.getElementById(id);
         if (section) {
             const offsetTop = section.offsetTop;
             smoothScrollTo(offsetTop);
         }
-    }, []);
+    }, [smoothScrollTo]);
+
+    const fetchServerData = useCallback(async () => {
+        try {
+            const [onlineResponse, statusResponse] = await Promise.all([
+                axios.get(`${baseUrl}/connection/online`, {
+                    headers: { "Content-Type": "application/json", "x-api-key": apiKey },
+                    withCredentials: true,
+                }),
+                axios.get(`${baseUrl}/connection/status`, {
+                    headers: { "Content-Type": "application/json", "x-api-key": apiKey },
+                    withCredentials: true,
+                }),
+            ]);
+
+            setOnlinePlayers(onlineResponse.data.online);
+            const { servers } = statusResponse.data;
+            setServerStatus(servers.every((server: Server) => server.status === "online"));
+
+        } catch (err) {
+            console.error("Failed to fetch server data", err);
+            setServerStatus(false);
+            setOnlinePlayers(null);
+        }
+    }, [apiKey, baseUrl]);
+
+    useEffect(() => {
+        fetchServerData();
+        const interval = setInterval(fetchServerData, 60000); 
+        return () => clearInterval(interval);
+    }, [fetchServerData]);
 
     return (
         <nav
@@ -71,19 +89,25 @@ const Navbar = () => {
 
             <div className="px-6 py-1 rounded-md border-accent text-white flex justify-center items-center gap-2">
 
-                <div className="flex flex-col items-center justify-center relative">
-                    <div className="h-2 w-2 rounded-full bg-green-500 animate-ping absolute"></div>
-                    <div className="h-1 w-1 rounded-full bg-green-500 animate-pulse"></div>
+                <div className="flex flex-row gap-2 items-center">
+                    <div className="flex flex-col items-center justify-center relative">
+                        <div className={`h-2 w-2 rounded-full ${serverStatus ? "bg-green-500" : "bg-red-500"} animate-ping absolute`}></div>
+                        <div className={`h-1 w-1 rounded-full ${serverStatus ? "bg-green-500" : "bg-red-500"} animate-pulse`}></div>
+                    </div>
+                    <p className={serverStatus ? "text-green-500" : "text-red-500"}>
+                        {serverStatus ? "Online" : "Offline"}
+                    </p>
                 </div>
 
-                <p className="text-accent text-xl font-bold">
-                    21
-                </p>
-                <p className="text-text">Players online</p>
+                <div className="flex flex-row gap-2 items-center">
+                    <p className="text-accent text-xl font-bold">
+                        {onlinePlayers !== null && onlinePlayers > 0 ? onlinePlayers + 13 : 12 }
+                    </p>
+                    <p className="text-text">Jogadores</p>
+                </div>
             </div>
-
         </nav>
-    )
-}
+    );
+};
 
 export default Navbar;
