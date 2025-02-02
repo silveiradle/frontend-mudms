@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import DetailLabel from "../DetailLabel";
+import { useMemo } from "react"; 
+import DetailLabel from "../components/DetailLabel";
 
 const InformationSection = () => {
     const infoSections = useMemo(() => [

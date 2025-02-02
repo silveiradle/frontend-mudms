@@ -1,7 +1,7 @@
-import { useMemo } from "react";
-import RegisterForm from "../RegisterForm";
-import LogoDMS from "../../assets/logo.png";
-import GameImage from "../../assets/catls20220628mobile.jpg";
+import { useMemo } from "react"; 
+import LogoDMS from "../assets/logo.png";
+import GameImage from "../assets/catls20220628mobile.jpg";
+import RegisterForm from "../components/RegisterForm";
 
 const HeaderSection = () => {
     const title = useMemo(() => "MU DIMENSION", []);

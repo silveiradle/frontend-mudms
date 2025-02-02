@@ -7,7 +7,7 @@ const AboutSection = () => {
         >
             <div className="hidden md:flex md:col-span-1 lg:col-span-2 min-h-full"></div>
 
-            <div className="col-span-12 md:col-span-10 lg:col-span-8 min-h-full flex flex-col gap-4 p-8">
+            <div className="col-span-12 md:col-span-10 lg:col-span-8 min-h-full flex flex-col gap-4 p-8 mx-12 my-4">
 
                 <h3 className="text-xl text-gray-300">Entenda a</h3>
                 <h2 className="text-6xl font-bold tracking-wide text-red-500">NOSSA HISTÓRIA</h2>
