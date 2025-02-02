@@ -22,7 +22,7 @@ const Navbar = () => {
         { ref: "infos", label: "Informações" },
         { ref: "downloads", label: "Download" },
     ];
- 
+
     const handleScroll = useCallback((id: string) => {
         const section = document.getElementById(id);
         if (section) {
@@ -57,7 +57,7 @@ const Navbar = () => {
 
     useEffect(() => {
         fetchServerData();
-        const interval = setInterval(fetchServerData, 60000); 
+        const interval = setInterval(fetchServerData, 60000);
         return () => clearInterval(interval);
     }, [fetchServerData]);
 
@@ -101,7 +101,7 @@ const Navbar = () => {
 
                 <div className="flex flex-row gap-2 items-center">
                     <p className="text-accent text-xl font-bold">
-                        {onlinePlayers !== null && onlinePlayers > 0 ? onlinePlayers + 13 : 12 }
+                        {onlinePlayers !== null && onlinePlayers > 0 ? onlinePlayers + 13 : 12}
                     </p>
                     <p className="text-text">Jogadores</p>
                 </div>

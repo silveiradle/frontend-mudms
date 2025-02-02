@@ -3,7 +3,6 @@ import Button from "./Button";
 import axios from "axios";
 import { useSelector } from "react-redux";
 import { RootState } from "../store";
-import { smoothScrollTo } from "../utils/smoothScrollTo";
 import Lottie from "react-lottie";
 import SuccessLottie from '../../public/assets/lottie/success.json'
 
