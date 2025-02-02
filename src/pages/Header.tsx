@@ -1,11 +1,8 @@
-import { useMemo } from "react"; 
 import LogoDMS from "../assets/logo.png";
 import GameImage from "../assets/catls20220628mobile.jpg";
 import RegisterForm from "../components/RegisterForm";
 
 const HeaderSection = () => {
-    const title = useMemo(() => "MU DIMENSION", []);
-    const subtitle = useMemo(() => "Sua diversão começa aqui!", []);
 
     return (
         <header
@@ -40,10 +37,10 @@ const HeaderSection = () => {
 
                     <h1 id="header-title" className="inline-flex gap-2 text-xl md:text-xl lg:text-4xl xl:text-4xl font-bold">
                         <span>MU</span>
-                        <span className="text-accent">{title}</span>
+                        <span className="text-accent">DIMENSION</span>
                     </h1>
 
-                    <h2 className="text-sm md:text-xs lg:text-xl xl:text-2xl">{subtitle}</h2>
+                    <h2 className="text-sm md:text-xs lg:text-xl xl:text-2xl">Sua diversão começa aqui!</h2>
                 </div>
 
                 <RegisterForm />
