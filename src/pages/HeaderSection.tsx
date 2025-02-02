@@ -1,14 +1,15 @@
-import { useMemo } from "react";
-import RegisterForm from "../RegisterForm";
-import LogoDMS from "../../assets/logo.png";
-import GameImage from "../../assets/catls20220628mobile.jpg";
+import { useMemo } from "react"; 
+import LogoDMS from "../assets/logo.png";
+import GameImage from "../assets/catls20220628mobile.jpg";
+import RegisterForm from "../components/RegisterForm";
 
 const HeaderSection = () => {
     const title = useMemo(() => "MU DIMENSION", []);
     const subtitle = useMemo(() => "Sua diversão começa aqui!", []);
 
     return (
-        <header 
+        <header
+            id="inicio"
             className="min-h-[80vh] from-accent to-primary via-secondary bg-radial-[at_75%_100%] grid grid-flow-col grid-cols-12 relative"
             aria-labelledby="header-title"
         >
@@ -22,7 +23,7 @@ const HeaderSection = () => {
 
             <div className="hidden md:flex md:col-span-1 lg:col-span-2 h-full"></div>
 
-            <section 
+            <section
                 className="col-span-12 md:col-span-10 lg:col-span-8 h-full gap-2 p-8 flex flex-row items-center justify-evenly text-text z-10 flex-wrap"
                 aria-labelledby="header-title"
             >

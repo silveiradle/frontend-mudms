@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import RankingCard from "./RankingCard";
 
 const RankingSection = () => {
@@ -10,6 +10,7 @@ const RankingSection = () => {
 
     return (
         <section
+            id="ranking"
             className="grid grid-flow-col grid-cols-12 bg-secondary"
             aria-labelledby="ranking-title"
         >
