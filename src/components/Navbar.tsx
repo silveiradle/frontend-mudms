@@ -61,7 +61,7 @@ const Navbar = () => {
                     <li key={route.ref}>
                         <button
                             onClick={() => handleScroll(route.ref)}
-                            className="hover:border-b-[1px] hover:text-accent px-4 border-accent rounded-md transition-colors focus:outline-none focus:border-b-[1px] cursor-pointer hover:bg-accent-hover hover:text-white"
+                            className="hover:border-b-[1px] px-4 border-accent rounded-md transition-colors focus:outline-none focus:border-b-[1px] cursor-pointer hover:bg-accent-hover hover:text-white"
                         >
                             {route.label}
                         </button>
@@ -69,11 +69,19 @@ const Navbar = () => {
                 ))}
             </ul>
 
-            <button
-                className="px-6 py-1 rounded-md bg-gradient-to-r from-accent to-primary border-[1px] border-accent hover:from-accent hover:to-accent hover:bg-accent transition-colors"
-            >
-                <p className="text-white">Logar</p>
-            </button>
+            <div className="px-6 py-1 rounded-md border-accent text-white flex justify-center items-center gap-2">
+
+                <div className="flex flex-col items-center justify-center relative">
+                    <div className="h-2 w-2 rounded-full bg-green-500 animate-ping absolute"></div>
+                    <div className="h-1 w-1 rounded-full bg-green-500 animate-pulse"></div>
+                </div>
+
+                <p className="text-accent text-xl font-bold">
+                    21
+                </p>
+                <p className="text-text">Players online</p>
+            </div>
+
         </nav>
     )
 }

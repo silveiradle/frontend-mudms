@@ -29,7 +29,7 @@ const RegisterForm = () => {
     return (
         <form onSubmit={handleSubmit} className="w-full hover:scale-105 transition-transform md:w-2/3 lg:w-1/2 xl:w-2/5 flex flex-col justify-evenly gap-4 bg-secondary rounded-lg border-border border-[1px] p-4 lg:p-8 shadow-2xl z-10">
             <span className="flex flex-col gap-4">
-                <p className="text-3xl text-white font-bold tracking-wider">Registro</p>
+                <p className="text-3xl text-white font-bold tracking-wider">Criar conta</p>
                 <p className="text-gray-500 hidden lg:flex">Preencha o formulário abaixo para cadastrar sua conta.</p>
             </span>
 
