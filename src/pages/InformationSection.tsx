@@ -21,8 +21,8 @@ const InformationSection = () => {
                 { label: "Bless Success", value: "10%" },
                 { label: "Soul Success", value: "10%" },
                 { label: "Life Success", value: "10%" },
-                { label: "Dark Raven Success", value: "10%" },
-                { label: "Dark Horse Success", value: "10%" },
+                { label: "D. Raven Success", value: "10%" },
+                { label: "D. Horse Success", value: "10%" },
             ],
         },
         {
@@ -40,6 +40,7 @@ const InformationSection = () => {
 
     return (
         <section
+        id="infos"
             className="from-accent to-primary via-secondary bg-radial-[at_100%_10%] grid grid-flow-col grid-cols-12"
             aria-labelledby="info-section-title"
         >
@@ -52,7 +53,7 @@ const InformationSection = () => {
                     Informações do Servidor
                 </h2>
 
-                <div className="w-full 2xl:w-[90%] gap-4 border-[1px] border-accent rounded-lg items-center justify-center flex flex-row flex-wrap">
+                <div className="w-full 2xl:w-[90%] gap-4 border-[1px] border-accent rounded-lg items-start justify-center flex flex-row flex-wrap">
                     {infoSections.map((section, index) => (
                         <article
                             key={index}

@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo } from "react";
+import Button from "./Button";
 
 const RegisterForm = () => {
     const [formData, setFormData] = useState({
@@ -50,11 +51,10 @@ const RegisterForm = () => {
 
             <hr className="text-border" />
 
-            <button
-                type="submit"
-                className="px-6 py-1 rounded-md bg-accent hover:animate-pulse transition-colors cursor-pointer">
-                Cadastrar conta
-            </button>
+            <Button>
+                Registrar conta
+            </Button>
+
         </form>
     );
 };

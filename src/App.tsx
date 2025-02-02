@@ -1,13 +1,13 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom"
-import HomePage from "./pages/home/HomePage"
 import './App.css'
+import LandingPage from "./pages/LandingPage"
 
 function App() {
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route index element={<HomePage />} />
+        <Route index element={<LandingPage />} />
       </Routes>
     </BrowserRouter>
   )

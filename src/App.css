@@ -4,7 +4,9 @@
   --font-display: "Satoshi", "sans-serif";
   --color-primary: #000017; 
   --color-secondary: #060826; 
-  --color-accent: #ff0045;
+  --color-accent: #F60844;
+  --color-accent-hover: #FF245F;
+  --color-accent-active: #BE0033;
   --color-text: #C9C9C9;
   --color-border: #171B4F;
 }
