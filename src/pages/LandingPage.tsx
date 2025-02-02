@@ -2,9 +2,9 @@ import Navbar from "../components/Navbar"
 import AboutSection from "./About"
 import DownloadSection from "./DownloadSection"
 import FooterSection from "./Footer"
-import HeaderSection from "./HeaderSection"
-import InformationSection from "./InformationSection"
-import RankingSection from "./RankingSection"
+import HeaderSection from "./Header"
+import InformationSection from "./Information"
+import RankingSection from "./Ranking"
 
 const LandingPage = () => {
     return (

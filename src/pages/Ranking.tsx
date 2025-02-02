@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import RankingCard from "./RankingCard";
+import { useMemo } from "react"; 
+import RankingCard from "../components/RankingCard";
 
 const RankingSection = () => {
     const ranking = useMemo(() => [
