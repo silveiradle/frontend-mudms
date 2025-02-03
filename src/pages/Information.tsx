@@ -6,7 +6,7 @@ const InformationSection = () => {
         {
             title: "Detalhes",
             details: [
-                { label: "Versão", value: "1.03p" },
+                { label: "Season", value: "4" },
                 { label: "Experiência", value: "300x" },
                 { label: "Drop de Monstros", value: "50x" },
                 { label: "Reset", value: "lv. 400" },

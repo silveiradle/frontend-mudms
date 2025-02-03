@@ -101,7 +101,7 @@ const Navbar = () => {
 
                 <div className="flex flex-row gap-2 items-center">
                     <p className="text-accent text-xl font-bold">
-                        {onlinePlayers !== null && onlinePlayers > 0 ? onlinePlayers + 13 : 12}
+                        {onlinePlayers}
                     </p>
                     <p className="text-text">Jogadores</p>
                 </div>
