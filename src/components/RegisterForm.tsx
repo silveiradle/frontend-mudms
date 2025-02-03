@@ -29,8 +29,26 @@ const RegisterForm = () => {
     const handleSubmit = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const loginRegex = /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z0-9]+$/;
+
         if (!formData.login || !formData.email || !formData.password || !formData.confirmPassword) {
             setError("Todos os campos são obrigatórios.");
+            return;
+        }
+
+        if (!loginRegex.test(formData.login)) {
+            setError("O login deve conter apenas letras e números, com no máximo 10 caracteres.");
+            return;
+        }
+
+        if (!emailRegex.test(formData.email)) {
+            setError("Por favor, insira um e-mail válido.");
+            return;
+        }
+
+        if (formData.password.length <= 8) {
+            setError("A senha deve ter mais de 8 caracteres.");
             return;
         }
 
@@ -44,36 +62,32 @@ const RegisterForm = () => {
         setSuccess(null);
 
         try {
-            const registerResponse = await axios.post(`${baseUrl}/account/register`, {
-                login: formData.login,
-                email: formData.email,
-                password: formData.password,
-            }, {
-                headers: {
-                    "Content-Type": "application/json",
-                    "x-api-key": apiKey
+            const response = await axios.post(
+                `${baseUrl}/account/register`,
+                {
+                    login: formData.login,
+                    email: formData.email,
+                    password: formData.password,
                 },
-                withCredentials: true,
-            });
+                {
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-api-key": apiKey
+                    },
+                    withCredentials: true,
+                }
+            );
 
-            if (registerResponse.status === 201) {
+            if (response.status === 201) {
                 setSuccess(true);
                 setRegistered(true);
                 localStorage.setItem('isRegistered', '1');
-
             } else {
-                throw new Error(registerResponse.data?.error || "Erro ao registrar. Tente novamente.");
+                throw new Error(response.data?.error || "Erro ao registrar. Tente novamente.");
             }
         } catch (err) {
             if (axios.isAxiosError(err)) {
-
-                if (err.response) {
-                    setError(`${err.response.data.error || "Falha ao registrar usuário."}`);
-                } else if (err.request) {
-                    setError("Sem resposta do servidor. Verifique sua conexão.");
-                } else {
-                    setError("Erro desconhecido ao registrar usuário.");
-                }
+                setError(err.response?.data?.error || "Falha ao registrar usuário.");
             } else {
                 setError("Erro inesperado. Tente novamente.");
             }
@@ -81,6 +95,7 @@ const RegisterForm = () => {
             setLoading(false);
         }
     }, [formData, apiKey, baseUrl]);
+
 
 
     const inputFields = useMemo(() => [
