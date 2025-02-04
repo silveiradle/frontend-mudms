@@ -8,7 +8,6 @@ import SuccessLottie from '../../public/assets/lottie/success.json'
 
 const RegisterForm = () => {
     const { apiKey, baseUrl } = useSelector((state: RootState) => state.api);
-    const [isRegistered, setRegistered] = useState<boolean>(false);
 
     const [formData, setFormData] = useState({
         login: "",
@@ -80,8 +79,6 @@ const RegisterForm = () => {
 
             if (response.status === 201) {
                 setSuccess(true);
-                setRegistered(true);
-                localStorage.setItem('isRegistered', '1');
             } else {
                 throw new Error(response.data?.error || "Erro ao registrar. Tente novamente.");
             }
@@ -104,11 +101,6 @@ const RegisterForm = () => {
         { label: "Senha", name: "password", type: "password", placeholder: "Digite sua senha..." },
         { label: "Confirme a senha", name: "confirmPassword", type: "password", placeholder: "Confirme a senha..." },
     ], []);
-
-    useEffect(() => {
-        const registered = localStorage.getItem('isRegistered');
-        setRegistered(registered === '1' ? true : false);
-    })
 
     return (
         <div className="w-full md:w-2/3 lg:w-1/2 xl:w-2/5 bg-secondary rounded-lg border-border border-[1px] p-4 lg:p-8 shadow-2xl transition-transform">
@@ -145,7 +137,7 @@ const RegisterForm = () => {
                 </Button>
             </form>
 
-            {success || isRegistered && <SuccessResult />}
+            {success && <SuccessResult />}
         </div>
     );
 };
