@@ -1,46 +1,47 @@
-import { useMemo } from "react"; 
-import DetailLabel from "../components/DetailLabel";
+import { useMemo } from "react";
+import DetailLabel from "../../components/DetailLabel"; 
+import { rates } from "../../rates";
 
 const InformationSection = () => {
     const infoSections = useMemo(() => [
         {
             title: "Detalhes",
             details: [
-                { label: "Season", value: "4" },
-                { label: "Experiência", value: "300x" },
-                { label: "Drop de Monstros", value: "50x" },
-                { label: "Reset", value: "lv. 400" },
-                { label: "Master Reset", value: "100 resets" },
-                { label: "Max Stats", value: "32.767" },
+                { label: "Season", value: rates.season },
+                { label: "Experiência", value: rates.experience },
+                { label: "Drop de Monstros", value: rates.monsterDrop },
+                { label: "Reset", value: rates.reset },
+                { label: "Master Reset", value: rates.masterReset },
+                { label: "Max Stats", value: rates.maxStats.toLocaleString() },
             ],
         },
         {
             title: "Success Rates",
             details: [
-                { label: "Chaos Machine", value: "10%" },
-                { label: "Bless Success", value: "10%" },
-                { label: "Soul Success", value: "10%" },
-                { label: "Life Success", value: "10%" },
-                { label: "D. Raven Success", value: "10%" },
-                { label: "D. Horse Success", value: "10%" },
+                { label: "Chaos Machine", value: rates.successRates.chaosMachine },
+                { label: "Bless Success", value: rates.successRates.blessSuccess },
+                { label: "Soul Success", value: rates.successRates.soulSuccess },
+                { label: "Life Success", value: rates.successRates.lifeSuccess },
+                { label: "D. Raven Success", value: rates.successRates.darkRavenSuccess },
+                { label: "D. Horse Success", value: rates.successRates.darkHorseSuccess },
             ],
         },
         {
             title: "Eventos",
             details: [
-                { label: "Golden Dragon", value: "ON" },
-                { label: "Castle Siege", value: "OFF" },
-                { label: "Blood Castle", value: "ON" },
-                { label: "Chaos Castle", value: "ON" },
-                { label: "Kanturu", value: "ON" },
-                { label: "Raklion", value: "ON" },
+                { label: "Golden Dragon", value: rates.events.goldenDragon },
+                { label: "Castle Siege", value: rates.events.castleSiege },
+                { label: "Blood Castle", value: rates.events.bloodCastle },
+                { label: "Chaos Castle", value: rates.events.chaosCastle },
+                { label: "Kanturu", value: rates.events.kanturu },
+                { label: "Raklion", value: rates.events.raklion },
             ],
         },
     ], []);
 
     return (
         <section
-        id="infos"
+            id="infos"
             className="from-accent to-primary via-secondary bg-radial-[at_100%_10%] grid grid-flow-col grid-cols-12"
             aria-labelledby="info-section-title"
         >

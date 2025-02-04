@@ -2,7 +2,7 @@ import ChaosImage from "../assets/chaosimage.png";
 
 interface DetailLabelProps {
     label: string;
-    value: string;
+    value: string | number;
 }
 
 const DetailLabel: React.FC<DetailLabelProps> = ({ label, value }) => {
@@ -12,13 +12,18 @@ const DetailLabel: React.FC<DetailLabelProps> = ({ label, value }) => {
         default: "text-white",
     };
 
+    const textColor =
+        typeof value === "string" && color[value.toUpperCase()]
+            ? color[value.toUpperCase()]
+            : color.default;
+
     return (
         <div className="flex items-center gap-4">
             <img src={ChaosImage} className="h-[16px] w-[16px]" alt="Chaos" />
 
             <dl className="flex items-center gap-2" aria-label="Detalhe do Servidor">
                 <dt className="text-gray-500 font-semibold">{label}:</dt>
-                <dd className={`font-bold ${color[value.toUpperCase()] || color.default}`}>
+                <dd className={`font-bold ${textColor}`}>
                     {value}
                 </dd>
             </dl>

@@ -3,7 +3,7 @@ import AboutSection from "./About"
 import DownloadSection from "./DownloadSection"
 import FooterSection from "./Footer"
 import HeaderSection from "./Header"
-import InformationSection from "./Information"
+import InformationSection from "./Information/Information"
 import RankingSection from "./Ranking/Ranking"
 
 const LandingPage = () => {
