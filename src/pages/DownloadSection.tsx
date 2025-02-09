@@ -10,7 +10,7 @@ const DownloadSection = () => {
             <p className="text-text text-sm">Acesse o nosso servidor baixando e instalando o client.</p>
 
             <Button
-                onClick={() => window.open("https://drive.google.com/file/d/1aTFSULuQnLYLu1dfeY3ykWwxwK1vZdwn/view?usp=sharing")}
+                onClick={() => window.open("https://download1326.mediafire.com/tkpkrukalgqgBlPDlCyugHbZ4tc9_AEFetmp9zHXFYlSU-bDC-3bPmFfflOg544weUnQRTrVYZLlxH-n3uvBQlB6y_r-a6B9ReQeN2omTURbAAU1W8ywCPMNC7K6_xvIzfxAVaiQBSyeHgxOVGP5_C_1_am0xUHHSp_0vq_OczHNpG_1/dn4bet172f7oznn/MU_Dimension_Setup.exe")}
                 className="animate-bounce">
                 Baixar instalador
             </Button>
