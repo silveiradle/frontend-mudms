@@ -1,6 +1,7 @@
 import LogoDMS from "../assets/logo.png";
 import GameImage from "../assets/catls20220628mobile.jpg";
 import RegisterForm from "../components/RegisterForm";
+import DiscordSvg from "../../public/assets/discord.svg";
 
 const HeaderSection = () => {
 
@@ -41,13 +42,18 @@ const HeaderSection = () => {
                     </h1>
 
                     <h2 className="text-sm md:text-xs lg:text-xl xl:text-2xl">Sua diversão começa aqui!</h2>
+                    <button
+                        className="my-8 animate-bounce px-4 py-1 rounded-md border-[1px] border-accent text-white flex flex-row items-center justify-center gap-4 hover:bg-accent transition-colors hover:cursor-pointer">
+                        <img src={DiscordSvg} className="w-4 h-4 text-white" /> Acesse nosso <b>Discord</b> →
+                    </button> 
+                    
                 </div>
 
                 <RegisterForm />
             </section>
 
             <div className="hidden md:flex md:col-span-1 lg:col-span-2 h-full"></div>
-        </header>
+        </header >
     );
 };
 

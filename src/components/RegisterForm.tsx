@@ -155,6 +155,11 @@ const SuccessResult = () => {
             <Button onClick={() => window.open("https://drive.google.com/file/d/1aTFSULuQnLYLu1dfeY3ykWwxwK1vZdwn/view?usp=sharing")}>
                 Baixar instalador
             </Button>
+
+            <p className="text-text hidden lg:flex">Acesse nosso Discord!</p>
+            <Button onClick={() => window.open("https://discord.gg/V78dMdmx", "_blank", "noopener,noreferrer")}>
+                Entrar no Discord
+            </Button>
         </span>
     );
 };
