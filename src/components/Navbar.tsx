@@ -50,7 +50,7 @@ const Navbar = () => {
 
         } catch (err: any) {
             if (err.response) {
-                const { status, statusText, data } = err.response;
+                const { data } = err.response;
                 if (data && data.error) {
                     console.error("Server Error:", data.error);
                 }
