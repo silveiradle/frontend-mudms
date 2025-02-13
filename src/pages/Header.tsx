@@ -43,10 +43,11 @@ const HeaderSection = () => {
 
                     <h2 className="text-sm md:text-xs lg:text-xl xl:text-2xl">Sua diversão começa aqui!</h2>
                     <button
+                        onClick={() => window.open("https://discord.gg/V78dMdmx", "_blank", "noopener,noreferrer")}
                         className="my-8 animate-bounce px-4 py-1 rounded-md border-[1px] border-accent text-white flex flex-row items-center justify-center gap-4 hover:bg-accent transition-colors hover:cursor-pointer">
                         <img src={DiscordSvg} className="w-4 h-4 text-white" /> Acesse nosso <b>Discord</b> →
-                    </button> 
-                    
+                    </button>
+
                 </div>
 
                 <RegisterForm />
