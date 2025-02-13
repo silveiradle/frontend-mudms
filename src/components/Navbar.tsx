@@ -48,12 +48,21 @@ const Navbar = () => {
             const { servers } = statusResponse.data;
             setServerStatus(servers.every((server: Server) => server.status === "online"));
 
-        } catch (err) {
-            console.error("Failed to fetch server data", err);
+        } catch (err: any) {
+            if (err.response) {
+                const { status, statusText, data } = err.response;
+                if (data && data.error) {
+                    console.error("Server Error:", data.error);
+                }
+            } else {
+                console.error("Unexpected Error:", err.message);
+            }
+
             setServerStatus(false);
             setOnlinePlayers(null);
         }
-    }, [apiKey, baseUrl]);
+    }, [baseUrl, apiKey]);
+
 
     useEffect(() => {
         fetchServerData();
@@ -85,6 +94,12 @@ const Navbar = () => {
                         </button>
                     </li>
                 ))}
+                  <button
+                            onClick={() => window.open("https://discord.gg/V78dMdmx", "_blank", "noopener,noreferrer")}
+                            className="hover:border-b-[1px] px-4 border-accent rounded-md transition-colors focus:outline-none focus:border-b-[1px] cursor-pointer hover:bg-accent-hover hover:text-white"
+                        >
+                            Discord
+                        </button>
             </ul>
 
             <div className="px-6 py-1 rounded-md border-accent text-white flex justify-center items-center gap-2">

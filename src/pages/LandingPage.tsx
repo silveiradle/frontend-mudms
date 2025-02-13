@@ -1,5 +1,5 @@
 import Navbar from "../components/Navbar"
-import AboutSection from "./About"
+import AboutSection from "./About" 
 import DownloadSection from "./DownloadSection"
 import FooterSection from "./Footer"
 import HeaderSection from "./Header"
@@ -8,7 +8,7 @@ import RankingSection from "./Ranking/Ranking"
 
 const LandingPage = () => {
     return (
-        <div className="w-full min-h-screen bg-primary">
+        <div className="w-full min-h-screen bg-primary relative">
             <Navbar />
             <HeaderSection />
             <RankingSection />
